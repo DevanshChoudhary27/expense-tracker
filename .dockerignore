@@ -1,0 +1,51 @@
+# Git
+.git
+.gitignore
+
+# IDE Files
+.idea
+.vscode
+*.iml
+
+# Eclipse
+.project
+.classpath
+.settings
+
+# Build folders
+out
+target
+build
+bin
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.swp
+
+# Environment files
+.env
+
+# Docker compose override
+docker-compose.override.yml
+
+# Node modules (future frontend)
+node_modules
+
+# Python cache (future ML)
+__pycache__
+*.pyc
+venv
+
+# MySQL data
+mysql_data
+
+# Reports / exports
+reports
+exports

@@ -1,0 +1,76 @@
+
+# Compiled class files
+*.class
+
+# Log files
+*.log
+
+# BlueJ files
+*.ctxt
+
+# Mobile Tools for Java
+.mtj.tmp/
+
+# Package files
+*.jar
+*.war
+*.ear
+
+# JVM crash logs
+hs_err_pid*
+
+# IDE Files
+.idea/
+*.iml
+
+# Eclipse Files
+.project
+.classpath
+.settings/
+
+# VS Code
+.vscode/
+
+# Build folders
+out/
+build/
+target/
+bin/
+
+# Maven
+.mvn/
+dependency-reduced-pom.xml
+
+# Gradle
+.gradle/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment files
+.env
+
+# Docker
+docker-data/
+mysql_data/
+
+# Temporary files
+*.tmp
+*.swp
+
+# Node modules (if frontend added later)
+node_modules/
+
+# Python cache (for ML integration later)
+__pycache__/
+*.pyc
+venv/
+
+# Database backup files
+*.sql.gz
+*.dump
+
+# Generated reports
+reports/
+exports/
