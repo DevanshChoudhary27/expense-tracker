@@ -98,6 +98,14 @@ public class IncomePanel extends JPanel {
 
         // Action Panel (South)
         JPanel actionPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        
+        JButton refreshButton = new JButton("Refresh");
+        refreshButton.putClientProperty("FlatLaf.styleClass", "primary");
+        refreshButton.setFont(new Font("Segoe UI", Font.BOLD, 14));
+        refreshButton.setPreferredSize(new Dimension(150, 35));
+        refreshButton.addActionListener(e -> loadData());
+        actionPanel.add(refreshButton);
+
         JButton deleteButton = new JButton("Delete Selected");
         deleteButton.putClientProperty("FlatLaf.style", "background: #d9534f; foreground: #ffffff; hoverBackground: #c9302c;");
         deleteButton.setFont(new Font("Segoe UI", Font.BOLD, 14));
