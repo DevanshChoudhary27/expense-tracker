@@ -22,7 +22,7 @@ hs_err_pid*
 # IDE Files
 .idea/
 *.iml
-
+local.txt
 # Eclipse Files
 .project
 .classpath

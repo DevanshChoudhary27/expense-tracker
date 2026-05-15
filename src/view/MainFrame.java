@@ -22,9 +22,9 @@ public class MainFrame extends JFrame {
         JPanel topPanel = new JPanel(new BorderLayout(10, 10));
 
         JLabel titleLabel = new JLabel("Personal Financial Tracker");
-        titleLabel.setFont(new Font("Segoe UI", Font.BOLD, 24));
+        titleLabel.putClientProperty("FlatLaf.styleClass", "h1");
         titleLabel.setHorizontalAlignment(SwingConstants.CENTER);
-        titleLabel.setBorder(BorderFactory.createEmptyBorder(10, 0, 20, 0));
+        titleLabel.setBorder(BorderFactory.createEmptyBorder(20, 0, 30, 0));
         topPanel.add(titleLabel, BorderLayout.NORTH);
 
         add(topPanel, BorderLayout.NORTH);

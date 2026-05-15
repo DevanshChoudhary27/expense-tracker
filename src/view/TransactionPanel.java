@@ -32,20 +32,33 @@ public class TransactionPanel extends JPanel {
         JPanel summaryPanel = new JPanel(new GridLayout(1, 3, 10, 0));
         summaryPanel.setBorder(BorderFactory.createTitledBorder("Financial Summary"));
         
+        JPanel incomeCard = new JPanel(new BorderLayout());
+        incomeCard.putClientProperty("FlatLaf.style", "arc: 15; background: #2ECC71;"); // Vivid Green
+        incomeCard.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
         incomeLabel = new JLabel("Total Income: $0.00", SwingConstants.CENTER);
-        incomeLabel.setFont(new Font("Segoe UI", Font.BOLD, 16));
-        incomeLabel.setForeground(new Color(34, 139, 34)); // Forest Green
+        incomeLabel.setFont(new Font("Segoe UI", Font.BOLD, 15));
+        incomeLabel.setForeground(Color.WHITE);
+        incomeCard.add(incomeLabel, BorderLayout.CENTER);
 
+        JPanel expenseCard = new JPanel(new BorderLayout());
+        expenseCard.putClientProperty("FlatLaf.style", "arc: 15; background: #E74C3C;"); // Vivid Red
+        expenseCard.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
         expenseLabel = new JLabel("Total Expenses: $0.00", SwingConstants.CENTER);
-        expenseLabel.setFont(new Font("Segoe UI", Font.BOLD, 16));
-        expenseLabel.setForeground(Color.RED);
+        expenseLabel.setFont(new Font("Segoe UI", Font.BOLD, 15));
+        expenseLabel.setForeground(Color.WHITE);
+        expenseCard.add(expenseLabel, BorderLayout.CENTER);
 
+        JPanel balanceCard = new JPanel(new BorderLayout());
+        balanceCard.putClientProperty("FlatLaf.style", "arc: 15; background: #3498DB;"); // Vivid Blue
+        balanceCard.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
         balanceLabel = new JLabel("Balance: $0.00", SwingConstants.CENTER);
-        balanceLabel.setFont(new Font("Segoe UI", Font.BOLD, 16));
+        balanceLabel.setFont(new Font("Segoe UI", Font.BOLD, 15));
+        balanceLabel.setForeground(Color.WHITE);
+        balanceCard.add(balanceLabel, BorderLayout.CENTER);
         
-        summaryPanel.add(incomeLabel);
-        summaryPanel.add(expenseLabel);
-        summaryPanel.add(balanceLabel);
+        summaryPanel.add(incomeCard);
+        summaryPanel.add(expenseCard);
+        summaryPanel.add(balanceCard);
 
         add(summaryPanel, BorderLayout.NORTH);
 
@@ -68,6 +81,7 @@ public class TransactionPanel extends JPanel {
         // Refresh Button (South)
         JPanel actionPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         JButton refreshButton = new JButton("Refresh");
+        refreshButton.putClientProperty("FlatLaf.styleClass", "primary");
         refreshButton.setFont(new Font("Segoe UI", Font.BOLD, 14));
         refreshButton.setPreferredSize(new Dimension(150, 35));
         refreshButton.addActionListener(e -> loadData());
@@ -104,10 +118,5 @@ public class TransactionPanel extends JPanel {
         expenseLabel.setText(String.format("Total Expenses: $%.2f", totalExpense));
         balanceLabel.setText(String.format("Balance Left: $%.2f", balance));
 
-        if (balance < 0) {
-            balanceLabel.setForeground(Color.RED);
-        } else {
-            balanceLabel.setForeground(new Color(34, 139, 34)); // Forest Green
-        }
     }
 }

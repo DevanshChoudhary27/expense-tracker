@@ -43,12 +43,14 @@ public class ExpensePanel extends JPanel {
         formPanel.add(new JLabel("Description:"), gbc);
         gbc.gridx = 1; gbc.gridy = 0; gbc.weightx = 1.0;
         descField = new JTextField();
+        descField.putClientProperty("JTextField.placeholderText", "Enter description...");
         formPanel.add(descField, gbc);
 
         gbc.gridx = 2; gbc.gridy = 0; gbc.weightx = 0;
         formPanel.add(new JLabel("Amount ($):"), gbc);
         gbc.gridx = 3; gbc.gridy = 0; gbc.weightx = 1.0;
         amountField = new JTextField();
+        amountField.putClientProperty("JTextField.placeholderText", "0.00");
         formPanel.add(amountField, gbc);
 
         // Row 1
@@ -70,6 +72,7 @@ public class ExpensePanel extends JPanel {
         gbc.fill = GridBagConstraints.NONE;
         gbc.anchor = GridBagConstraints.CENTER;
         JButton addButton = new JButton("Add Expense");
+        addButton.putClientProperty("FlatLaf.styleClass", "primary");
         addButton.setFont(new Font("Segoe UI", Font.BOLD, 14));
         addButton.setPreferredSize(new Dimension(150, 35));
         addButton.addActionListener(e -> addExpense());
@@ -96,6 +99,7 @@ public class ExpensePanel extends JPanel {
         // Action Panel (South)
         JPanel actionPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         JButton deleteButton = new JButton("Delete Selected");
+        deleteButton.putClientProperty("FlatLaf.style", "background: #d9534f; foreground: #ffffff; hoverBackground: #c9302c;");
         deleteButton.setFont(new Font("Segoe UI", Font.BOLD, 14));
         deleteButton.setPreferredSize(new Dimension(150, 35));
         deleteButton.addActionListener(e -> deleteExpense());
